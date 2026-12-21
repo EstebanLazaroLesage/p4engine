@@ -32,7 +32,7 @@ static int	game_over(const t_session *s)
 	return (s->won || s->board.turn >= MAX_MOVES);
 }
 
-/* True if the AI is enabled and has the move (Rouge on even turns). */
+/* True if the AI is enabled and has the move (Red on even turns). */
 static int	ai_to_move(const t_session *s)
 {
 	return (s->ai_side && s->board.turn % 2 == s->ai_side - 1);
@@ -114,7 +114,7 @@ int	cmd_play(t_session *s, char *arg)
 	return (end_turn(s));
 }
 
-/* First screen of the game: the AI opens if it plays Rouge. */
+/* First screen of the game: the AI opens if it plays Red. */
 int	start_game(t_session *s)
 {
 	return (end_turn(s));
@@ -149,11 +149,9 @@ int	cmd_hint(t_session *s, char *arg)
 /* vs red | vs yellow | vs off: chooses which side the AI plays. */
 int	cmd_vs(t_session *s, char *arg)
 {
-	if (!strcmp(arg, "red") || !strcmp(arg, "r") || !strcmp(arg, "1")
-		|| !strcmp(arg, "rouge"))
+	if (!strcmp(arg, "red") || !strcmp(arg, "r") || !strcmp(arg, "1"))
 		s->ai_side = 1;
-	else if (!strcmp(arg, "yellow") || !strcmp(arg, "y") || !strcmp(arg, "2")
-		|| !strcmp(arg, "jaune") || !strcmp(arg, "j"))
+	else if (!strcmp(arg, "yellow") || !strcmp(arg, "y") || !strcmp(arg, "2"))
 		s->ai_side = 2;
 	else if (!strcmp(arg, "off") || !strcmp(arg, "0"))
 		s->ai_side = 0;

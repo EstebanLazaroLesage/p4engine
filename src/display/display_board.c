@@ -4,7 +4,7 @@
 #include <unistd.h>
 
 /*
-** Board rendering. The first player (Rouge) has the move when turn is even,
+** Board rendering. The first player (Red) has the move when turn is even,
 ** so their pieces are `cur` on even turns and `cur ^ all` on odd turns.
 **
 ** In a terminal, each redraw first pushes the previous screen up into the
@@ -185,7 +185,7 @@ void	display_msg(t_session *s, const char *fmt, ...)
 	va_end(ap);
 }
 
-/* After a win, the winner is the player who just moved (turn odd = Rouge). */
+/* After a win, the winner is the player who just moved (turn odd = Red). */
 static void	status_line(const t_bboard *board, int won, char *buf, size_t n)
 {
 	const char	*state;

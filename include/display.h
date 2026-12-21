@@ -14,8 +14,8 @@
 // Sides, numbered like ai_side (0 = no AI)
 # define SIDE_EOF -1
 # define SIDE_INVALID 0
-# define SIDE_ROUGE 1
-# define SIDE_JAUNE 2
+# define SIDE_RED 1
+# define SIDE_YELLOW 2
 
 # define CLR_RED "\033[1;31m"
 # define CLR_YEL "\033[1;33m"
@@ -32,7 +32,7 @@ typedef struct s_session
 	t_bboard	board;
 	t_bboard	history[MAX_MOVES + 1];
 	int won;     // 1 once the last move made 4 in a row
-	int ai_side; // 0: no AI, 1: AI plays Rouge, 2: AI plays Jaune
+	int ai_side; // 0: no AI, 1: AI plays Red, 2: AI plays Yellow
 	char		msg[512]; // shown under the board at the next redraw
 }				t_session;
 

@@ -30,6 +30,6 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	memset(&session, 0, sizeof(session));
-	session.ai_side = (human_side == SIDE_ROUGE) ? SIDE_JAUNE : SIDE_ROUGE;
+	session.ai_side = (human_side == SIDE_RED) ? SIDE_YELLOW : SIDE_RED;
 	return (run_prompt(&session));
 }
