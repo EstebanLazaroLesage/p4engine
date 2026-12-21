@@ -9,7 +9,9 @@ INC_DIR		= include
 SRC_DIR		= src
 OBJ_DIR		= obj
 
-SRCS		= board/landing_bit.c \
+SRCS		= ai/best_move.c \
+			  ai/minimax.c \
+			  board/landing_bit.c \
 			  board/play_move.c \
 			  display/commands.c \
 			  display/display_board.c \
@@ -17,7 +19,8 @@ SRCS		= board/landing_bit.c \
 			  game/is_winning_move.c \
 			  game/main.c
 
-HEADERS		= $(INC_DIR)/bitboards.h \
+HEADERS		= $(INC_DIR)/ai.h \
+			  $(INC_DIR)/bitboards.h \
 			  $(INC_DIR)/display.h
 
 OBJS		= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
