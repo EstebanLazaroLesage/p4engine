@@ -18,18 +18,23 @@ static void	print_cell(bb red, bb yellow, int bit)
 		printf(CLR_DIM "· " CLR_RST);
 }
 
-static void	print_status(const t_bboard *board)
+/* After a win, the winner is the player who just moved (turn odd = Rouge). */
+static void	print_status(const t_bboard *board, int won)
 {
 	printf("  Coups joués : %d/%d — ", board->turn, MAX_MOVES);
-	if (board->turn >= MAX_MOVES)
-		printf("plateau plein\n\n");
+	if (won && board->turn % 2 == 1)
+		printf(CLR_RED "Rouge ●" CLR_RST CLR_BOLD " gagne !" CLR_RST "\n\n");
+	else if (won)
+		printf(CLR_YEL "Jaune ●" CLR_RST CLR_BOLD " gagne !" CLR_RST "\n\n");
+	else if (board->turn >= MAX_MOVES)
+		printf(CLR_BOLD "match nul" CLR_RST "\n\n");
 	else if (board->turn % 2 == 0)
 		printf("au tour de " CLR_RED "Rouge ●" CLR_RST "\n\n");
 	else
 		printf("au tour de " CLR_YEL "Jaune ●" CLR_RST "\n\n");
 }
 
-void	display_board(const t_bboard *board)
+void	display_board(const t_bboard *board, int won)
 {
 	bb	red;
 	bb	yellow;
@@ -46,5 +51,5 @@ void	display_board(const t_bboard *board)
 		printf("│\n");
 	}
 	printf("  └───────────────┘\n");
-	print_status(board);
+	print_status(board, won);
 }

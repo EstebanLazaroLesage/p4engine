@@ -6,23 +6,19 @@
 ** same signature as cmd_play and add one line to the table below.
 */
 
-typedef int	(*t_handler)(t_session *s, char *arg);
+typedef int				(*t_handler)(t_session *s, char *arg);
 
 typedef struct s_command
 {
-	const char	*name;
-	const char	*alias;
-	t_handler	run;
-}				t_command;
+	const char			*name;
+	const char			*alias;
+	t_handler			run;
+}						t_command;
 
-static const t_command	g_commands[] = {
-	{"play", "p", cmd_play},
-	{"undo", "u", cmd_undo},
-	{"new", "reset", cmd_new},
-	{"show", "d", cmd_show},
-	{"help", "?", cmd_help},
-	{NULL, NULL, NULL}
-};
+static const t_command	g_commands[] = {{"play", "p", cmd_play}, {"undo", "u",
+		cmd_undo}, {"new", "reset", cmd_new}, {"show", "d", cmd_show}, {"help",
+		"?", cmd_help}, {"ai", "a", cmd_ai}, {"hint", "h", cmd_hint},
+		{"vs", "versus", cmd_vs}, {NULL, NULL, NULL}};
 
 static int	cmd_quit(t_session *s, char *arg)
 {
@@ -61,8 +57,8 @@ static int	execute_line(t_session *s, char *line)
 		return (cmd_quit(s, arg));
 	for (int i = 0; g_commands[i].name; i++)
 	{
-		if (!strcmp(line, g_commands[i].name)
-			|| !strcmp(line, g_commands[i].alias))
+		if (!strcmp(line, g_commands[i].name) || !strcmp(line,
+				g_commands[i].alias))
 			return (g_commands[i].run(s, arg));
 	}
 	printf("Commande inconnue : %s (tape help)\n", line);
@@ -80,7 +76,7 @@ int	run_prompt(t_session *s)
 	interactive = isatty(STDIN_FILENO);
 	if (interactive)
 		printf(CLR_BOLD "Puissance 4" CLR_RST " — tape help pour l'aide\n");
-	display_board(&s->board);
+	display_board(&s->board, s->won);
 	while (1)
 	{
 		if (interactive)
