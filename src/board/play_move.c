@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   play_move.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: elazaro <esteban.lazaro-lesage@learner.42  +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/21 17:21:57 by elazaro           #+#    #+#             */
-/*   Updated: 2026/12/21 18:36:30 by elazaro          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "bitboards.h"
 
 // Plays `col` for the player to move. Does nothing if the move is illegal.
