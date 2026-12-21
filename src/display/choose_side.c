@@ -2,8 +2,8 @@
 
 /*
 ** Side played by the human, chosen like in vogga0:
-**   ./power_four red | yellow    picks it directly
-**   ./power_four                 asks for it
+**   ./p4engine red | yellow      picks it directly
+**   ./p4engine                   asks for it
 ** Returns SIDE_RED or SIDE_YELLOW, SIDE_INVALID for an unknown argument,
 ** SIDE_EOF on Ctrl-D.
 */
