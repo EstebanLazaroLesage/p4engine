@@ -6,18 +6,19 @@
 ** 0 to quit.
 */
 
-static int	check_sequence(const char *seq)
+// True if `seq` only holds columns 1 to 7 and spaces; else sets an error.
+static int	check_sequence(t_session *s, const char *seq)
 {
 	if (*seq == '\0')
 	{
-		printf("Il manque les coups : play 4453\n");
+		display_msg(s, "Il manque les coups : play 4453");
 		return (0);
 	}
 	for (; *seq; seq++)
 	{
 		if ((*seq < '1' || *seq > '7') && !isspace((unsigned char)*seq))
 		{
-			printf("Caractère invalide '%c' : les colonnes vont de 1 à 7\n",
+			display_msg(s, "Caractère invalide '%c' : les colonnes vont de 1 à 7",
 				*seq);
 			return (0);
 		}
@@ -25,6 +26,7 @@ static int	check_sequence(const char *seq)
 	return (1);
 }
 
+// True once a move has won or the board is full.
 static int	game_over(const t_session *s)
 {
 	return (s->won || s->board.turn >= MAX_MOVES);
@@ -47,20 +49,21 @@ static int	apply_move(t_session *s, int col)
 	return (1);
 }
 
-/* Asks best_move for the side to move and plays it. */
+/* Shows the board, then asks best_move for the side to move and plays it. */
 static void	ai_play(t_session *s)
 {
 	clock_t	start;
 	int		col;
 
-	printf("L'IA réfléchit...\n");
-	fflush(stdout);
+	// show the position first (with the human's move) while the AI thinks
+	display_board(s);
+	display_note("L'IA réfléchit...");
 	start = clock();
 	col = best_move(&s->board);
 	if (col < 0)
 		return ;
 	apply_move(s, col);
-	printf("L'IA joue la colonne %d (%.2f s)\n", col + 1,
+	display_msg(s, "L'IA joue la colonne %d (%.2f s)", col + 1,
 		(double)(clock() - start) / CLOCKS_PER_SEC);
 }
 
@@ -72,10 +75,10 @@ static int	end_turn(t_session *s)
 {
 	if (!game_over(s) && ai_to_move(s))
 		ai_play(s);
-	display_board(&s->board, s->won);
+	display_board(s);
 	if (!game_over(s))
 		return (1);
-	printf("Fin de la partie.\n");
+	display_note("Fin de la partie.");
 	return (0);
 }
 
@@ -86,12 +89,12 @@ static int	end_turn(t_session *s)
 */
 int	cmd_play(t_session *s, char *arg)
 {
-	if (!check_sequence(arg))
-		return (1);
+	if (!check_sequence(s, arg))
+		return (end_turn(s));
 	if (ai_to_move(s))
 	{
-		printf("C'est au tour de l'IA : tape ai\n");
-		return (1);
+		display_msg(s, "C'est au tour de l'IA : tape ai");
+		return (end_turn(s));
 	}
 	for (; *arg && !game_over(s); arg++)
 	{
@@ -99,7 +102,7 @@ int	cmd_play(t_session *s, char *arg)
 			continue ;
 		if (!apply_move(s, *arg - '1'))
 		{
-			printf("Coup impossible : la colonne %c est pleine\n", *arg);
+			display_msg(s, "Coup impossible : la colonne %c est pleine", *arg);
 			break ;
 		}
 		if (!game_over(s) && ai_to_move(s))
@@ -107,7 +110,13 @@ int	cmd_play(t_session *s, char *arg)
 	}
 	arg += strspn(arg, " \t");
 	if (game_over(s) && *arg)
-		printf("Coups ignorés après la fin de la partie : %s\n", arg);
+		display_msg(s, "Coups ignorés après la fin de la partie : %s", arg);
+	return (end_turn(s));
+}
+
+/* First screen of the game: the AI opens if it plays Rouge. */
+int	start_game(t_session *s)
+{
 	return (end_turn(s));
 }
 
@@ -126,12 +135,14 @@ int	cmd_hint(t_session *s, char *arg)
 	int		col;
 
 	(void)arg;
-	printf("L'IA réfléchit...\n");
-	fflush(stdout);
+	if (game_over(s))
+		return (end_turn(s));
+	display_note("L'IA réfléchit...");
 	start = clock();
 	col = best_move(&s->board);
-	printf("Conseil : colonne %d (%.2f s)\n", col + 1,
+	display_msg(s, "Conseil : colonne %d (%.2f s)", col + 1,
 		(double)(clock() - start) / CLOCKS_PER_SEC);
+	display_board(s);
 	return (1);
 }
 
@@ -146,13 +157,13 @@ int	cmd_vs(t_session *s, char *arg)
 		s->ai_side = 0;
 	else
 	{
-		printf("Usage : vs rouge | vs jaune | vs off\n");
-		return (1);
+		display_msg(s, "Usage : vs rouge | vs jaune | vs off");
+		return (end_turn(s));
 	}
 	if (s->ai_side == 0)
-		printf("Mode deux joueurs\n");
+		display_msg(s, "Mode deux joueurs");
 	else
-		printf("L'IA joue %s\n", s->ai_side == 1 ? "Rouge" : "Jaune");
+		display_msg(s, "L'IA joue %s", s->ai_side == 1 ? "Rouge" : "Jaune");
 	return (end_turn(s));
 }
 
@@ -162,8 +173,8 @@ int	cmd_undo(t_session *s, char *arg)
 	(void)arg;
 	if (s->board.turn == 0)
 	{
-		printf("Rien à annuler\n");
-		return (1);
+		display_msg(s, "Rien à annuler");
+		return (end_turn(s));
 	}
 	s->board = s->history[s->board.turn - 1];
 	if (ai_to_move(s) && s->board.turn > 0)
@@ -183,18 +194,20 @@ int	cmd_new(t_session *s, char *arg)
 	return (end_turn(s));
 }
 
+// Redraws the board.
 int	cmd_show(t_session *s, char *arg)
 {
 	(void)arg;
-	display_board(&s->board, s->won);
+	display_board(s);
 	return (1);
 }
 
+// Prints the list of commands.
 int	cmd_help(t_session *s, char *arg)
 {
 	(void)s;
 	(void)arg;
-	printf("\nCommandes :\n"
+	display_block("\nCommandes :\n"
 		"  4, 4453, 4 4 5 3   jouer une colonne ou une séquence (colonnes 1 à 7)\n"
 		"  play <coups>       idem\n"
 		"  ai    (a)          l'IA joue le prochain coup\n"
@@ -205,7 +218,6 @@ int	cmd_help(t_session *s, char *arg)
 		"  show  (d)          réafficher le plateau\n"
 		"  help  (?)          cette aide\n"
 		"  quit  (q, exit)    quitter (ou Ctrl-D)\n\n"
-		"L'IA est un solveur exact : instantanée en fin de partie,\n"
-		"très lente en début de partie tant qu'il n'y a pas d'élagage.\n\n");
+		"L'IA peut être lente en début de partie.\n\n");
 	return (1);
 }

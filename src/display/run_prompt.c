@@ -20,6 +20,7 @@ static const t_command	g_commands[] = {{"play", "p", cmd_play}, {"undo", "u",
 		"?", cmd_help}, {"ai", "a", cmd_ai}, {"hint", "h", cmd_hint},
 		{"vs", "versus", cmd_vs}, {NULL, NULL, NULL}};
 
+// Stops the prompt.
 static int	cmd_quit(t_session *s, char *arg)
 {
 	(void)s;
@@ -40,6 +41,8 @@ static char	*trim(char *str)
 	return (str);
 }
 
+// Runs one input line: a move sequence or a command with its argument.
+// Returns 0 to quit.
 static int	execute_line(t_session *s, char *line)
 {
 	char	*arg;
@@ -61,10 +64,13 @@ static int	execute_line(t_session *s, char *line)
 				g_commands[i].alias))
 			return (g_commands[i].run(s, arg));
 	}
-	printf("Commande inconnue : %s (tape help)\n", line);
+	display_msg(s, "Commande inconnue : %s (tape help)", line);
+	display_board(s);
 	return (1);
 }
 
+// Starts the game, then reads and runs lines until quit, Ctrl-D or the end
+// of the game.
 int	run_prompt(t_session *s)
 {
 	char	*line;
@@ -74,14 +80,13 @@ int	run_prompt(t_session *s)
 	line = NULL;
 	cap = 0;
 	interactive = isatty(STDIN_FILENO);
-	if (interactive)
-		printf(CLR_BOLD "Puissance 4" CLR_RST " — tape help pour l'aide\n");
-	display_board(&s->board, s->won);
+	if (!start_game(s))
+		return (0);
 	while (1)
 	{
 		if (interactive)
 		{
-			printf("p4> ");
+			printf("%*sp4> ", board_margin(), "");
 			fflush(stdout);
 		}
 		if (getline(&line, &cap, stdin) < 0)

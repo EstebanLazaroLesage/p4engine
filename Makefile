@@ -13,6 +13,7 @@ SRCS		= ai/best_move.c \
 			  ai/minimax.c \
 			  board/landing_bit.c \
 			  board/play_move.c \
+			  display/choose_side.c \
 			  display/commands.c \
 			  display/display_board.c \
 			  display/run_prompt.c \
