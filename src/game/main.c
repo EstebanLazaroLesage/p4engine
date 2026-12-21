@@ -12,7 +12,7 @@
 
 #include "display.h"
 
-// ./power_four [rouge | jaune]: the human plays this color, the AI the other
+// ./power_four [red | yellow]: the human plays this color, the AI the other
 int	main(int argc, char **argv)
 {
 	t_session	session;
@@ -26,7 +26,7 @@ int	main(int argc, char **argv)
 	}
 	if (argc > 2 || human_side == SIDE_INVALID)
 	{
-		fprintf(stderr, "usage: %s [rouge | jaune]\n", argv[0]);
+		fprintf(stderr, "usage: %s [red | yellow]\n", argv[0]);
 		return (1);
 	}
 	memset(&session, 0, sizeof(session));
