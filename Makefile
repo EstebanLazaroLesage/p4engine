@@ -9,10 +9,16 @@ INC_DIR		= include
 SRC_DIR		= src
 OBJ_DIR		= obj
 
-SRCS		= board/setcell.c \
+SRCS		= board/addcell.c \
+			  board/setcell.c \
+			  display/board.c \
+			  display/commands.c \
+			  display/prompt.c \
+			  game/is_winning.c \
 			  game/main.c
 
-HEADERS		= $(INC_DIR)/bitboards.h
+HEADERS		= $(INC_DIR)/bitboards.h \
+			  $(INC_DIR)/display.h
 
 OBJS		= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 

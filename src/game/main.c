@@ -10,16 +10,12 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "bitboards.h"
+#include "display.h"
 
 int	main(void)
 {
-	t_bboard	*board;
+	t_session	session;
 
-	board = malloc(sizeof(t_bboard));
-	if (!board)
-		return (1);
-	bzero(board, sizeof(t_bboard));
-	printf("%llu, %llu, %d", board->all, board->cur, board->turn);
-	return (0);
+	memset(&session, 0, sizeof(session));
+	return (run_prompt(&session));
 }
