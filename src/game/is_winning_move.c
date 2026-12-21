@@ -6,7 +6,7 @@
 /*   By: elazaro <esteban.lazaro-lesage@learner.42  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:45:04 by elazaro           #+#    #+#             */
-/*   Updated: 2026/12/21 19:34:47 by elazaro          ###   ########.fr       */
+/*   Updated: 2026/12/21 22:11:58 by elazaro          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ int	is_winning_move(t_bboard *board, int col)
 	return (0);
 }
 
+// True if the player to move can win with a single move.
 int	win_in_one(t_bboard *board)
 {
 	for (int i = 0; i < 7; i++)
