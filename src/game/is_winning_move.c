@@ -6,7 +6,7 @@
 /*   By: elazaro <esteban.lazaro-lesage@learner.42  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:45:04 by elazaro           #+#    #+#             */
-/*   Updated: 2026/12/21 18:34:25 by elazaro          ###   ########.fr       */
+/*   Updated: 2026/12/21 19:34:47 by elazaro          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,16 @@ int	is_winning_move(t_bboard *board, int col)
 	for (int i = 0; i < NB_DIRS; i++)
 	{
 		if (has_four_in_a_row(pieces, g_dirs[i]))
+			return (1);
+	}
+	return (0);
+}
+
+int	win_in_one(t_bboard *board)
+{
+	for (int i = 0; i < 7; i++)
+	{
+		if (is_winning_move(board, i))
 			return (1);
 	}
 	return (0);
