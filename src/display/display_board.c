@@ -191,16 +191,16 @@ static void	status_line(const t_bboard *board, int won, char *buf, size_t n)
 	const char	*state;
 
 	if (won && board->turn % 2 == 1)
-		state = CLR_RED "Rouge ●" CLR_RST CLR_BOLD " gagne !" CLR_RST;
+		state = CLR_RED "Red ●" CLR_RST CLR_BOLD " wins!" CLR_RST;
 	else if (won)
-		state = CLR_YEL "Jaune ●" CLR_RST CLR_BOLD " gagne !" CLR_RST;
+		state = CLR_YEL "Yellow ●" CLR_RST CLR_BOLD " wins!" CLR_RST;
 	else if (board->turn >= MAX_MOVES)
-		state = CLR_BOLD "match nul" CLR_RST;
+		state = CLR_BOLD "draw" CLR_RST;
 	else if (board->turn % 2 == 0)
-		state = "au tour de " CLR_RED "Rouge ●" CLR_RST;
+		state = CLR_RED "Red ●" CLR_RST " to move";
 	else
-		state = "au tour de " CLR_YEL "Jaune ●" CLR_RST;
-	snprintf(buf, n, "Coups joués : %d/%d — %s", board->turn, MAX_MOVES,
+		state = CLR_YEL "Yellow ●" CLR_RST " to move";
+	snprintf(buf, n, "Moves played: %d/%d — %s", board->turn, MAX_MOVES,
 		state);
 }
 
@@ -359,8 +359,8 @@ void	display_board(t_session *s)
 	new_screen(grid_height(g_layout) + EXTRA_LINES - 2 + msg_lines);
 	if (tty)
 	{
-		put_centered(CLR_BOLD "Puissance 4" CLR_RST CLR_DIM
-			" — tape help pour l'aide" CLR_RST);
+		put_centered(CLR_BOLD "Power Four" CLR_RST CLR_DIM
+			" — type help for help" CLR_RST);
 		printf("\n");
 	}
 	snprintf(mark, sizeof(mark), "%s▼" CLR_RST,
@@ -375,8 +375,8 @@ void	display_board(t_session *s)
 	put_centered(line);
 	if (col >= 0)
 	{
-		snprintf(line, sizeof(line), CLR_DIM "Dernier coup : %s en colonne %d"
-			CLR_RST, s->board.turn % 2 == 1 ? "Rouge" : "Jaune", col + 1);
+		snprintf(line, sizeof(line), CLR_DIM "Last move: %s in column %d"
+			CLR_RST, s->board.turn % 2 == 1 ? "Red" : "Yellow", col + 1);
 		put_centered(line);
 	}
 	if (s->msg[0])

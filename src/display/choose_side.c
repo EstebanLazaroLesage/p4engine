@@ -2,7 +2,7 @@
 
 /*
 ** Side played by the human, chosen like in vogga0:
-**   ./power_four rouge | jaune   picks it directly
+**   ./power_four red | yellow    picks it directly (rouge | jaune also work)
 **   ./power_four                 asks for it
 ** Returns SIDE_ROUGE or SIDE_JAUNE, SIDE_INVALID for an unknown argument,
 ** SIDE_EOF on Ctrl-D.
@@ -21,7 +21,7 @@ static int	ask_side(void)
 	side = SIDE_INVALID;
 	while (side == SIDE_INVALID)
 	{
-		printf("Quelle couleur veux-tu jouer ? (r = rouge, j = jaune) : ");
+		printf("Which color do you want to play? (r = red, y = yellow): ");
 		fflush(stdout);
 		len = getline(&line, &cap, stdin);
 		if (len < 0)
@@ -31,9 +31,11 @@ static int	ask_side(void)
 		}
 		if (len > 0 && line[len - 1] == '\n')
 			line[len - 1] = '\0';
-		if (!strcmp(line, "r") || !strcmp(line, "rouge"))
+		if (!strcmp(line, "r") || !strcmp(line, "red")
+			|| !strcmp(line, "rouge"))
 			side = SIDE_ROUGE;
-		else if (!strcmp(line, "j") || !strcmp(line, "jaune"))
+		else if (!strcmp(line, "y") || !strcmp(line, "yellow")
+			|| !strcmp(line, "j") || !strcmp(line, "jaune"))
 			side = SIDE_JAUNE;
 	}
 	free(line);
@@ -45,9 +47,9 @@ int	choose_side(int argc, char **argv)
 {
 	if (argc < 2)
 		return (ask_side());
-	if (!strcmp(argv[1], "rouge"))
+	if (!strcmp(argv[1], "red") || !strcmp(argv[1], "rouge"))
 		return (SIDE_ROUGE);
-	if (!strcmp(argv[1], "jaune"))
+	if (!strcmp(argv[1], "yellow") || !strcmp(argv[1], "jaune"))
 		return (SIDE_JAUNE);
 	return (SIDE_INVALID);
 }

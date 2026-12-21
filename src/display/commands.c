@@ -11,14 +11,14 @@ static int	check_sequence(t_session *s, const char *seq)
 {
 	if (*seq == '\0')
 	{
-		display_msg(s, "Il manque les coups : play 4453");
+		display_msg(s, "Missing moves: play 4453");
 		return (0);
 	}
 	for (; *seq; seq++)
 	{
 		if ((*seq < '1' || *seq > '7') && !isspace((unsigned char)*seq))
 		{
-			display_msg(s, "Caractère invalide '%c' : les colonnes vont de 1 à 7",
+			display_msg(s, "Invalid character '%c': columns go from 1 to 7",
 				*seq);
 			return (0);
 		}
@@ -57,13 +57,13 @@ static void	ai_play(t_session *s)
 
 	// show the position first (with the human's move) while the AI thinks
 	display_board(s);
-	display_note("L'IA réfléchit...");
+	display_note("The AI is thinking...");
 	start = clock();
 	col = best_move(&s->board);
 	if (col < 0)
 		return ;
 	apply_move(s, col);
-	display_msg(s, "L'IA joue la colonne %d (%.2f s)", col + 1,
+	display_msg(s, "The AI plays column %d (%.2f s)", col + 1,
 		(double)(clock() - start) / CLOCKS_PER_SEC);
 }
 
@@ -78,7 +78,7 @@ static int	end_turn(t_session *s)
 	display_board(s);
 	if (!game_over(s))
 		return (1);
-	display_note("Fin de la partie.");
+	display_note("Game over.");
 	return (0);
 }
 
@@ -93,7 +93,7 @@ int	cmd_play(t_session *s, char *arg)
 		return (end_turn(s));
 	if (ai_to_move(s))
 	{
-		display_msg(s, "C'est au tour de l'IA : tape ai");
+		display_msg(s, "It is the AI's turn: type ai");
 		return (end_turn(s));
 	}
 	for (; *arg && !game_over(s); arg++)
@@ -102,7 +102,7 @@ int	cmd_play(t_session *s, char *arg)
 			continue ;
 		if (!apply_move(s, *arg - '1'))
 		{
-			display_msg(s, "Coup impossible : la colonne %c est pleine", *arg);
+			display_msg(s, "Illegal move: column %c is full", *arg);
 			break ;
 		}
 		if (!game_over(s) && ai_to_move(s))
@@ -110,7 +110,7 @@ int	cmd_play(t_session *s, char *arg)
 	}
 	arg += strspn(arg, " \t");
 	if (game_over(s) && *arg)
-		display_msg(s, "Coups ignorés après la fin de la partie : %s", arg);
+		display_msg(s, "Moves ignored after the end of the game: %s", arg);
 	return (end_turn(s));
 }
 
@@ -137,33 +137,35 @@ int	cmd_hint(t_session *s, char *arg)
 	(void)arg;
 	if (game_over(s))
 		return (end_turn(s));
-	display_note("L'IA réfléchit...");
+	display_note("The AI is thinking...");
 	start = clock();
 	col = best_move(&s->board);
-	display_msg(s, "Conseil : colonne %d (%.2f s)", col + 1,
+	display_msg(s, "Hint: column %d (%.2f s)", col + 1,
 		(double)(clock() - start) / CLOCKS_PER_SEC);
 	display_board(s);
 	return (1);
 }
 
-/* vs rouge | vs jaune | vs off : chooses which side the AI plays. */
+/* vs red | vs yellow | vs off: chooses which side the AI plays. */
 int	cmd_vs(t_session *s, char *arg)
 {
-	if (!strcmp(arg, "rouge") || !strcmp(arg, "r") || !strcmp(arg, "1"))
+	if (!strcmp(arg, "red") || !strcmp(arg, "r") || !strcmp(arg, "1")
+		|| !strcmp(arg, "rouge"))
 		s->ai_side = 1;
-	else if (!strcmp(arg, "jaune") || !strcmp(arg, "j") || !strcmp(arg, "2"))
+	else if (!strcmp(arg, "yellow") || !strcmp(arg, "y") || !strcmp(arg, "2")
+		|| !strcmp(arg, "jaune") || !strcmp(arg, "j"))
 		s->ai_side = 2;
 	else if (!strcmp(arg, "off") || !strcmp(arg, "0"))
 		s->ai_side = 0;
 	else
 	{
-		display_msg(s, "Usage : vs rouge | vs jaune | vs off");
+		display_msg(s, "Usage: vs red | vs yellow | vs off");
 		return (end_turn(s));
 	}
 	if (s->ai_side == 0)
-		display_msg(s, "Mode deux joueurs");
+		display_msg(s, "Two-player mode");
 	else
-		display_msg(s, "L'IA joue %s", s->ai_side == 1 ? "Rouge" : "Jaune");
+		display_msg(s, "The AI plays %s", s->ai_side == 1 ? "Red" : "Yellow");
 	return (end_turn(s));
 }
 
@@ -173,7 +175,7 @@ int	cmd_undo(t_session *s, char *arg)
 	(void)arg;
 	if (s->board.turn == 0)
 	{
-		display_msg(s, "Rien à annuler");
+		display_msg(s, "Nothing to undo");
 		return (end_turn(s));
 	}
 	s->board = s->history[s->board.turn - 1];
@@ -207,17 +209,17 @@ int	cmd_help(t_session *s, char *arg)
 {
 	(void)s;
 	(void)arg;
-	display_block("\nCommandes :\n"
-		"  4, 4453, 4 4 5 3   jouer une colonne ou une séquence (colonnes 1 à 7)\n"
-		"  play <coups>       idem\n"
-		"  ai    (a)          l'IA joue le prochain coup\n"
-		"  hint  (h)          l'IA conseille un coup sans le jouer\n"
-		"  vs rouge|jaune|off l'IA joue cette couleur automatiquement\n"
-		"  undo  (u)          annuler le dernier coup (et la réponse de l'IA)\n"
-		"  new   (reset)      nouvelle partie\n"
-		"  show  (d)          réafficher le plateau\n"
-		"  help  (?)          cette aide\n"
-		"  quit  (q, exit)    quitter (ou Ctrl-D)\n\n"
-		"L'IA peut être lente en début de partie.\n\n");
+	display_block("\nCommands:\n"
+		"  4, 4453, 4 4 5 3    play a column or a sequence (columns 1 to 7)\n"
+		"  play <moves>        same\n"
+		"  ai    (a)           let the AI play the next move\n"
+		"  hint  (h)           ask the AI for a move without playing it\n"
+		"  vs red|yellow|off   the AI plays this color automatically\n"
+		"  undo  (u)           take back the last move (and the AI's answer)\n"
+		"  new   (reset)       new game\n"
+		"  show  (d)           redraw the board\n"
+		"  help  (?)           this help\n"
+		"  quit  (q, exit)     quit (or Ctrl-D)\n\n"
+		"The AI can be slow early in the game.\n\n");
 	return (1);
 }

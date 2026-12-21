@@ -64,7 +64,7 @@ static int	execute_line(t_session *s, char *line)
 				g_commands[i].alias))
 			return (g_commands[i].run(s, arg));
 	}
-	display_msg(s, "Commande inconnue : %s (tape help)", line);
+	display_msg(s, "Unknown command: %s (type help)", line);
 	display_board(s);
 	return (1);
 }
