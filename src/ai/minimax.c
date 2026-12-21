@@ -13,8 +13,8 @@
 #include "ai.h"
 #include "bitboards.h"
 
-// Heuristic score from Rouge's point of view: sum of the cell weights of
-// Rouge's pieces minus those of Jaune's.
+// Heuristic score from Red's point of view: sum of the cell weights of
+// Red's pieces minus those of Yellow's.
 static int	eval(t_bboard *board)
 {
 	int	count;
@@ -42,7 +42,7 @@ static int	eval(t_bboard *board)
 	return (count);
 }
 
-// Score of the position from Rouge's point of view (Rouge maximizes, Jaune
+// Score of the position from Red's point of view (Red maximizes, Yellow
 // minimizes), searched `depth` moves ahead with alpha-beta pruning.
 // Wins score higher the sooner they come; at depth 0, falls back to eval.
 int	minimax(t_bboard *board, int alpha, int beta, int depth)
