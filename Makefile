@@ -9,12 +9,12 @@ INC_DIR		= include
 SRC_DIR		= src
 OBJ_DIR		= obj
 
-SRCS		= board/addcell.c \
-			  board/setcell.c \
-			  display/board.c \
+SRCS		= board/landing_bit.c \
+			  board/play_move.c \
 			  display/commands.c \
-			  display/prompt.c \
-			  game/is_winning.c \
+			  display/display_board.c \
+			  display/run_prompt.c \
+			  game/is_winning_move.c \
 			  game/main.c
 
 HEADERS		= $(INC_DIR)/bitboards.h \

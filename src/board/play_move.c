@@ -1,35 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   setcell.c                                          :+:      :+:    :+:   */
+/*   play_move.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: elazaro <esteban.lazaro-lesage@learner.42  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/21 16:48:25 by elazaro           #+#    #+#             */
-/*   Updated: 2026/12/21 18:36:37 by elazaro          ###   ########.fr       */
+/*   Created: 2026/12/21 17:21:57 by elazaro           #+#    #+#             */
+/*   Updated: 2026/12/21 18:36:30 by elazaro          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bitboards.h"
 
-// Bit of the cell where a piece dropped in `col` would land.
-// Returns 0 if the column is full or out of range.
-bb	landing_bit(bb all, int col)
+// Plays `col` for the player to move. Does nothing if the move is illegal.
+void	play_move(t_bboard *board, int col)
 {
 	bb	new_bit;
-	int	i;
 
-	if (!(col >= 0 && col <= 6))
-		return ((bb)0);
-	i = 0;
-	new_bit = (bb)1 << (7 * col);
-	// climb the column until an empty cell is found
-	while (i < 6 && (all & new_bit))
-	{
-		i++;
-		new_bit = (bb)1 << (7 * col + i);
-	}
-	if (i == 6)
-		return ((bb)0);
-	return (new_bit);
+	new_bit = landing_bit(board->all, col);
+	if (!new_bit)
+		return ;
+	// switch sides first: cur becomes the opponent's pieces (old `all`)
+	board->cur ^= board->all;
+	board->all |= new_bit;
+	board->turn++;
 }

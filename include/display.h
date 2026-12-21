@@ -25,7 +25,7 @@ typedef struct s_session
 	t_bboard	history[MAX_MOVES + 1];
 }				t_session;
 
-/* display/board.c */
+/* display/display_board.c */
 void	display_board(const t_bboard *board);
 
 /* display/commands.c */
@@ -35,7 +35,7 @@ int		cmd_new(t_session *s, char *arg);
 int		cmd_show(t_session *s, char *arg);
 int		cmd_help(t_session *s, char *arg);
 
-/* display/prompt.c */
+/* display/run_prompt.c */
 int		run_prompt(t_session *s);
 
 #endif
